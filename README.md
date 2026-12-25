@@ -1,56 +1,155 @@
-# Domino’s Pizza Sales Dashboard
+# 🍕 Domino's Pizza Sales Dashboard (Excel Project)
 
-![Domino's Pizza Sales Dashboard](dashboard-image.PNG)
+An interactive Excel dashboard that tracks pizza sales (revenue, orders, peak hours, best sellers, categories and sizes) on a single screen, filtered by month and time of day.
 
-## Project purpose
+![Excel](https://img.shields.io/badge/Microsoft%20Excel-217346?logo=microsoftexcel&logoColor=white)
+![Power Query](https://img.shields.io/badge/Power%20Query-ETL-blue)
+![Power Pivot](https://img.shields.io/badge/Power%20Pivot-Data%20Model-orange)
 
-An interactive Excel dashboard that shows how pizza sales vary by month, day, hour, category and size, so that decisions about staffing, stock and offers can be based on data.
+![Domino's Pizza Sales Dashboard](dominos-pizza-dashboard.png)
 
-## Dataset information
+*Preview: full year 2024.*
 
-Order-line level pizza sales data for 2024. Each row is one pizza item within an order, with order ID, date, time, quantity, price, pizza name, category and ingredients.
+*This is a personal learning project and is not affiliated with or endorsed by Domino's.*
 
-## Tools used
+## 📌 Table of Contents
 
-- **Power Query** for cleaning and helper columns
-- **Power Pivot and DAX measures** for total sales, total orders and average order value
-- **Pivot Tables and Pivot Charts** for analysis
-- **Slicers** for filtering by month and time of day
+- [Project Purpose](#-project-purpose)
+- [Dataset Information](#-dataset-information)
+- [Tools Used](#-tools-used)
+- [Data Cleaning Steps](#-data-cleaning-steps)
+- [Analysis](#-analysis)
+- [Key Findings](#-key-findings)
+- [How to Use](#-how-to-use)
+- [Known Limitations](#-known-limitations)
 
-## Data cleaning steps
+## 🎯 Project Purpose
 
-1. Imported the CSV and promoted the first row to headers.
-2. Fixed time values that used dots instead of colons, then set data types.
-3. Extracted the size code from `pizza_name_id` and converted it to readable size names.
-4. Removed “The” and “Pizza” from pizza names.
-5. Added **Hour**, **Day Name** (3 letters), **Time of Day** and **Total_Sales** (quantity × price) columns.
+A pizza business needs to know when demand peaks and what sells. This dashboard answers:
 
-## Analysis
+- What is the total revenue and the average order value?
+- How do sales change month by month?
+- At what times of day do orders peak?
+- Which weekdays have the highest and lowest sales?
+- Which pizza category earns the most?
+- What are the top 5 pizzas by quantity sold?
+- Which pizza size sells the most?
 
-- What is the total revenue from all pizza orders?
-- What are the monthly sales trends?
-- How are orders distributed across the hours of the day?
-- Which days of the week have the highest and lowest sales?
-- What is the average order value?
-- What is the peak order time?
-- Which pizza category generates the most revenue?
-- What are the top 5 best-selling pizzas by quantity?
-- Are there any seasonal trends?
-- Which pizza size is ordered the most?
+## 📊 Dataset Information
 
-## Important findings
+| Property | Detail |
+|---|---|
+| File | `dominos-pizza-sales-data.csv` |
+| Records | 48,620 order lines (21,350 orders) |
+| Pizzas sold | 49,574 |
+| Period | January to December 2024 |
+| Raw columns | 10 |
+| Data quality | No blank values or duplicate rows |
 
-- Orders peak around lunch (12 PM to 2 PM), with a second rise in the early evening.
-- Wednesday has the highest sales and Friday the lowest.
-- July is the strongest month, while September and October are the weakest.
-- Weekends do not show higher sales than midweek.
-- The Classic category earns the most revenue.
-- Classic Deluxe is the best-selling pizza.
-- Large is the most ordered size, followed by Medium and Small. Extra large sizes are a very small share.
+| Column | Description |
+|---|---|
+| `pizza_id` | Unique identifier for each order line |
+| `order_id` | Order identifier; one order can have several lines |
+| `pizza_name_id` | Pizza code, ending in a size code (`s`, `m`, `l`, `xl`, `xxl`) |
+| `quantity` | Number of pizzas |
+| `order_date` | Date of the order (`DD-MM-YYYY`) |
+| `order_time` | Time of the order, separated by dots (`HH.MM.SS`) |
+| `price` | Price per pizza in ₹ |
+| `pizza_category` | Chicken, Classic, Supreme or Veggie |
+| `pizza_ingredients` | List of ingredients |
+| `pizza_name` | Full pizza name |
 
-## How to use the project
+## 🛠 Tools Used
 
-1. Download `dominos-pizza-sales-data.xlsx` and open it in Excel 2016 or later.
-2. Go to the **Dashboard** sheet.
-3. Use the month and **Time of Day** slicers to filter the results.
-4. To refresh with new data, change the CSV file path in Power Query to your own location, then click **Data → Refresh All**.
+- **Microsoft Excel**: dashboard design and reporting
+- **Power Query**: CSV import, cleaning and added columns
+- **Power Pivot (Data Model)**: data modelling and calculations
+- **PivotTables and PivotCharts**: summaries and visuals
+- **Slicers**: month and time of day filtering
+
+## 🧹 Data Cleaning Steps
+
+All steps are performed in Power Query, so they can be re-applied on refresh. The source file location is set through a `FilePath` parameter.
+
+1. Imported the CSV file and promoted the first row to headers.
+2. Replaced dots with colons in `order_time` and set the data types.
+3. Created a `Sizes` column (Small to Extra Extra Large) from the code in `pizza_name_id`.
+4. Removed "The" and "Pizza" from pizza names for shorter labels.
+5. Added `Hour` and short `Day Name` columns.
+6. Added a `Time of Day` column (see table below).
+7. Calculated `Total_Sales` as quantity × price.
+
+| Time of Day | Order Time |
+|---|---|
+| Morning | Before 12:00 |
+| Afternoon | 12:00 to 15:59 |
+| Evening | 16:00 to 19:59 |
+| Night | 20:00 onwards |
+
+## 📈 Analysis
+
+| Area | Metric | Visual |
+|---|---|---|
+| Headline figures | Total sales, average order value and total orders | KPI cards |
+| Monthly trend | Sales by month | Line chart with linear trendline |
+| Peak hours | Order lines by hour | Line chart with moving average |
+| Best sellers | Top 5 pizzas by quantity | Bar chart |
+| Weekdays | Sales by day | Line chart |
+| Categories | Revenue by pizza category | Column chart |
+| Sizes | Share of pizzas sold by size | Pie of pie chart |
+
+## 💡 Key Findings
+
+Based on all 48,620 order lines (2024).
+
+| Metric | Value |
+|---|---|
+| Total sales | ₹2,45,35,802 |
+| Total orders | 21,350 |
+| Average order value | ₹1,149 |
+| Pizzas sold | 49,574 |
+
+- **Lunch is the biggest rush.** 12:00 to 13:59 accounts for about 26% of order lines, with a second peak from 17:00 to 18:59.
+- **Wednesday leads and Friday trails.** Sales are ₹40,20,537 on Wednesday and ₹29,98,614 on Friday.
+- **July is the best month** (₹21,76,737) and October the lowest (₹19,20,828). The gap is small, so sales are fairly steady.
+- **Classic is the top category,** with 26.9% of revenue, followed by Supreme (25.5%), Chicken (24.0%) and Veggie (23.7%).
+- **Classic Deluxe sells the most** (2,453 pizzas), but **Thai Chicken earns the most** (₹13,03,028).
+- **Large is the favourite size,** with 38.2% of pizzas sold and 45.9% of revenue. XL and XXL together are about 1%.
+
+### Suggested Actions
+
+- Schedule extra staff and prepare ingredients ahead of the lunch and evening peaks.
+- Test a Friday offer to lift the weakest day.
+- Review whether the XL and XXL sizes are worth keeping on the menu.
+
+## 🚀 How to Use
+
+**Requirements:** Microsoft Excel for Windows with Power Query and Power Pivot (Microsoft 365 recommended).
+
+1. Clone or download this repository.
+2. Open `dominos-pizza-sales-dashboard.xlsx` and go to the **Dashboard** sheet.
+3. Use the **Month** and **Time of Day** slicers to filter the report.
+
+**To refresh the data:** the CSV location is stored in a Power Query parameter named `FilePath`. Update it once to match your computer.
+
+1. Go to **Data → Get Data → Launch Power Query Editor**.
+2. In the editor, click **Home → Manage Parameters**.
+3. Select `FilePath` and set **Current Value** to the full path of the CSV file, without quotes. For example:
+   `E:\Excel Projects\dominos-pizza-sales-data\dominos-pizza-sales-data.csv`
+4. Click **OK**, then **Home → Close & Load**.
+5. Click **Data → Refresh All**.
+
+### Repository Structure
+
+```
+├── README.md
+├── dominos-pizza-dashboard.png
+├── dominos-pizza-sales-dashboard.xlsx
+└── dominos-pizza-sales-data.csv
+```
+
+## ⚠️ Known Limitations
+
+- **Orders Per Hour chart:** it counts order lines, not unique orders, so its values add up to 48,620 rather than 21,350.
+- **Chart axes:** the monthly sales, category and top 5 charts do not start at zero, which makes small differences look large.
+- **One year of data:** seasonal patterns cannot be confirmed from a single year.
