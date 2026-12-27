@@ -111,16 +111,18 @@ Based on all 48,620 order lines (2024).
 
 - **Lunch is the biggest rush.** 12:00 to 13:59 accounts for about 26% of order lines, with a second peak from 17:00 to 18:59.
 - **Wednesday leads and Friday trails.** Sales are ₹40,20,537 on Wednesday and ₹29,98,614 on Friday.
+- **Friday gets about 24% fewer orders than Wednesday,** mostly at lunch (11 to 2) and after 8 pm, while average order value stays close (about ₹1,139 versus ₹1,161). So the gap is a traffic problem, not a basket-size problem.
 - **July is the best month** (₹21,76,737) and October the lowest (₹19,20,828). The gap is small, so sales are fairly steady.
 - **Classic is the top category,** with 26.9% of revenue, followed by Supreme (25.5%), Chicken (24.0%) and Veggie (23.7%).
 - **Classic Deluxe sells the most** (2,453 pizzas), but **Thai Chicken earns the most** (₹13,03,028).
 - **Large is the favourite size,** with 38.2% of pizzas sold and 45.9% of revenue. XL and XXL together are about 1%.
+- **XL and XXL are offered on only one pizza each,** so their low share reflects limited choice, not necessarily low demand.
 
 ### Suggested Actions
 
 - Schedule extra staff and prepare ingredients ahead of the lunch and evening peaks.
 - Test a Friday offer to lift the weakest day.
-- Review whether the XL and XXL sizes are worth keeping on the menu.
+- Review the XL and XXL sizes before removing them: compare revenue share, the number of pizzas offered in these sizes, and preparation and packaging costs.
 
 ## 🚀 How to Use
 
@@ -150,6 +152,5 @@ Based on all 48,620 order lines (2024).
 
 ## ⚠️ Known Limitations
 
-- **Orders Per Hour chart:** it counts order lines, not unique orders, so its values add up to 48,620 rather than 21,350.
-- **Chart axes:** the monthly sales, category and top 5 charts do not start at zero, which makes small differences look large.
 - **One year of data:** seasonal patterns cannot be confirmed from a single year.
+- **The data covers:** 358 of 366 days in 2024. No records exist for 29 Feb, 24–25 Sep, 5, 12, 19 and 26 Oct, and 25 Dec, so monthly and weekday totals are affected.
