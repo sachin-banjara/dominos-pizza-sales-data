@@ -150,7 +150,7 @@ Based on all 48,620 order lines (2024).
 └── dominos-pizza-sales-data.csv
 ```
 
-## ⚠️ Known Limitations
+## ⚠ Known Limitations
 
 - **One year of data:** seasonal patterns cannot be confirmed from a single year.
 - **The data covers:** 358 of 366 days in 2024. No records exist for 29 Feb, 24–25 Sep, 5, 12, 19 and 26 Oct, and 25 Dec, so monthly and weekday totals are affected.
